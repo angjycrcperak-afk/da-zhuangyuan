@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大狀元經典背誦評鑑會</title>
+<meta name="description" content="大狀元經典背誦評鑑會：報考要求、會考範圍、選段試算、評鑑方式、等級獎項與報名辦法。">
+<meta property="og:title" content="大狀元經典背誦評鑑會">
+<meta property="og:description" content="查看會考範圍，試算選讀段數與等級，抄下編號即可報名。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F7C92B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F7C92B'/%3E%3Ctext x='32' y='47' font-size='44' text-anchor='middle' font-family='serif'%3E狀%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+<script>
+/* ============================================================
+   每年只需修改這裡。把內容寫在引號 "" 之間，留空會顯示「待公佈」。
+   例：date: "2027年6月6日（星期日）上午9時",
+   ============================================================ */
+const 簡章 = {
+  date:     "",   // 評鑑日期
+  venue:    "",   // 評鑑地點
+  deadline: "",   // 報名截止日
+  early:    "",   // 提前評鑑的日期、時間、地點
+  fee:      "",   // 報名費
+  contact:  "",   // 洽詢人及電話
+  formUrl:  ""    // Google Form 報名連結，須以 https:// 開頭
+};
+
+/* ============================================================
+   指定課本。每本一組 { }，可自行增加或刪除。
+   name    課本全名（照封面抄寫）
+   use     適用科目
+   edition 版本：出版單位、年份、版次。留空會顯示「待公佈」
+   get     索取或購買方式。留空則不顯示
+   photo   封面照片檔名，例如 "book1.jpg"。照片與 index.html 放在一起。留空則不顯示
+   ============================================================ */
+const 課本 = [
+  { name:"",                       use:"必讀科、選讀科（1）精進功課", edition:"", get:"", photo:"" },
+  { name:"",                       use:"選讀科（2）經典",             edition:"", get:"", photo:"" },
+  { name:"",                       use:"選讀科（3）3-01 至 3-28",   edition:"", get:"", photo:"" },
+  { name:"不休息菩薩慈示訓（一）", use:"選讀科（3）3-29 至 3-36",   edition:"", get:"", photo:"" },
+  { name:"不休息菩薩慈示訓（二）", use:"選讀科（3）3-37 至 3-40",   edition:"", get:"", photo:"" },
+  { name:"不休息菩薩慈示訓（三）", use:"選讀科（3）3-41 至 3-47",   edition:"", get:"", photo:"" },
+  { name:"不休息菩薩慈示訓（四）", use:"選讀科（3）3-48 至 3-49",   edition:"", get:"", photo:"" }
+];
+</script>
+
+<style>
+:root{
+  --bang:#F7C92B; --bang-line:#A87900; --bang-pale:#FFF4C7;
+  --ink:#000; --soft:#4A4A4A; --rule:#CFCFCF; --red:#B80F26; --paper:#fff;
+  --kai:"LXGW WenKai TC","BiauKai","Kaiti TC","DFKai-SB","KaiTi",serif;
+  --hei:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.125rem/1.8 var(--hei);color:var(--ink);background:var(--paper)}
+a{color:var(--red);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:70rem;margin-inline:auto;padding-inline:1.5rem}
+.skip{position:absolute;left:-999rem}
+.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:20}
+
+nav{position:sticky;top:0;z-index:10;background:var(--ink)}
+nav .wrap{display:flex;gap:.25rem 1.75rem;overflow-x:auto;scrollbar-width:none}
+nav a{color:#fff;text-decoration:none;white-space:nowrap;padding:.7rem 0;border-bottom:3px solid transparent;font-size:1.0625rem}
+nav a:hover{border-color:var(--bang)}
+nav a:focus-visible{outline-color:var(--bang);outline-offset:-3px}
+
+/* 金榜 */
+.bang{background:var(--bang)}
+.bang .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3rem;padding-block:3rem}
+.scroll{writing-mode:vertical-rl;font-family:var(--kai);display:flex;flex-direction:column;
+  height:34rem;border-block:2px solid var(--ink)}
+.scroll h1{margin:0;padding-block:1.1rem 0;font-weight:700;line-height:1.15;padding-inline:1.25rem;border-inline:0;display:flex;flex-direction:column}
+.scroll h1 b{font-size:9.75rem;letter-spacing:.02em}
+.scroll h1 span{font-size:3.1rem;letter-spacing:.2em;padding-inline:.4rem;border-right:1px solid var(--bang-line);
+  border-left:1px solid var(--bang-line);padding-block:.4rem;margin-block:.5rem}
+.scroll p{margin:0;font-size:1.4rem;line-height:2.2;padding:1.25rem .25rem}
+.facts{align-self:end;max-width:34rem}
+.facts dl{margin:0 0 2rem;border-top:2px solid var(--ink)}
+.facts dl div{display:grid;grid-template-columns:6.5rem 1fr;border-bottom:1px solid var(--bang-line);padding:.7rem 0}
+dt{font-weight:700} dd{margin:0;overflow-wrap:anywhere}
+.btn{display:inline-block;font:700 1.125rem/1.4 var(--hei);background:var(--red);color:#fff;border:0;padding:.85rem 1.6rem;text-decoration:none;cursor:pointer}
+.btn:hover{background:#8F0A1C}
+.btn.plain{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.plain:hover{background:var(--ink);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:.9rem}
+
+section{padding-block:4.5rem 0}
+section:last-of-type{padding-bottom:4.5rem}
+h2{font:700 2.5rem/1.3 var(--kai);margin:0 0 1rem}
+h3{font:700 1.35rem/1.5 var(--hei);margin:2.25rem 0 .6rem}
+p,li{max-width:44rem}
+p{margin:0 0 1rem}
+ol,ul{padding-left:1.5rem;margin:0 0 1rem} li{margin-bottom:.5rem}
+
+table{border-collapse:collapse;width:100%;border-top:2px solid var(--ink)}
+th,td{text-align:left;vertical-align:top;padding:.8rem 1rem .8rem 0;border-bottom:1px solid var(--rule)}
+thead th{font-weight:500;color:var(--soft)}
+tbody th{font-weight:700;white-space:nowrap;padding-right:1.5rem}
+.half{max-width:36rem}
+
+/* 選段試算 */
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-weight:700;font-size:1.35rem;padding:0;margin-bottom:.7rem}
+.classes{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);margin-bottom:1.25rem}
+.classes label{position:relative;padding:.8rem .5rem;text-align:center;cursor:pointer;border-left:1px solid var(--ink);font-weight:500;line-height:1.5;display:grid;place-items:center}
+.classes label:first-child{border-left:0}
+.classes input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.classes label:has(:checked){background:var(--bang);font-weight:700}
+.classes label:has(:focus-visible){outline:3px solid var(--red);outline-offset:3px}
+.must{background:var(--bang-pale);padding:1rem 1.25rem;margin-bottom:2rem;max-width:none}
+details{border-top:2px solid var(--ink)}
+details:last-of-type{border-bottom:2px solid var(--ink)}
+summary{cursor:pointer;padding:1rem 0;display:flex;flex-wrap:wrap;gap:0 1.25rem;align-items:baseline;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋";font-weight:700;color:var(--red);width:1.2rem}
+details[open] summary::before{content:"－"}
+summary strong{font-size:1.35rem}
+summary span{color:var(--soft)}
+.group{margin:.75rem 0 .5rem;font-size:1.125rem}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(19.5rem,1fr));gap:0 2rem;margin-bottom:1.75rem}
+.item{display:grid;grid-template-columns:1.4rem 3.6rem 1fr;gap:.5rem;align-items:baseline;padding:.55rem .4rem;border-bottom:1px solid var(--rule);cursor:pointer;line-height:1.5}
+.item:hover{background:var(--bang-pale)}
+.item input{width:1.25rem;height:1.25rem;accent-color:var(--red);margin:0;transform:translateY(.2rem)}
+.item i{font-style:normal;color:var(--soft);font-variant-numeric:tabular-nums}
+.item small{color:var(--soft);font-size:1rem;margin-left:.4rem}
+.item:has(:checked){background:var(--bang)}
+.item:has(:checked) :is(i,small){color:var(--ink)}
+.item:has(:disabled){cursor:not-allowed;background:none;color:var(--soft)}
+.tally{position:sticky;bottom:0;background:var(--ink);color:#fff;padding:1rem 1.5rem;display:flex;flex-wrap:wrap;gap:.75rem 1.75rem;align-items:center}
+.count{font-weight:700;white-space:nowrap}
+.count b{font-size:2rem;line-height:1;margin-inline:.35rem;color:var(--bang);font-variant-numeric:tabular-nums}
+.seal{font:700 1.3rem/1.2 var(--kai);background:var(--red);color:#fff;padding:.45rem .8rem;white-space:nowrap}
+.seal:empty{display:none}
+.seal.stamp{animation:stamp .28s ease-out}
+@keyframes stamp{from{transform:scale(1.7);opacity:0}}
+.tip{flex:1 1 17rem;margin:0;line-height:1.55;font-size:1.0625rem}
+.tally .btn{background:var(--bang);color:#000;padding:.6rem 1.1rem}
+.tally .btn:hover{background:#fff}
+.tally .btn.plain{background:none;color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.tally :focus-visible{outline-color:var(--bang)}
+.tally .btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* 指定課本 */
+.books{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 4rem;border-top:2px solid var(--ink)}
+.books li{max-width:none;margin:0;padding:1.25rem 0;border-bottom:1px solid var(--rule);display:flex;gap:1.25rem;align-items:flex-start}
+.books img{width:8.5rem;height:auto;display:block;border:1px solid var(--rule)}
+.books a{flex:none}
+.books h3{margin:0 0 .25rem}
+.books p{margin:0;line-height:1.65}
+
+/* 段數尺 */
+.ruler{display:grid;grid-template-columns:repeat(15,1fr);margin:1.5rem 0 0;border:2px solid var(--ink);list-style:none;padding:0}
+.ruler li{margin:0;text-align:center;padding:.7rem 0;border-left:1px solid var(--bang-line);background:var(--bang-pale);font-variant-numeric:tabular-nums;color:var(--soft)}
+.ruler li:first-child{border-left:0}
+.ruler .on{background:var(--bang);color:#000;font-weight:700}
+.marks{display:grid;grid-template-columns:repeat(15,1fr);margin-bottom:1.5rem}
+.marks div{line-height:1.5;padding-top:.6rem}
+.marks b{display:block;font:700 1.6rem/1.4 var(--kai)}
+.marks div:nth-child(1){grid-column:1/10}.marks div:nth-child(2){grid-column:10/15}.marks div:nth-child(3){grid-column:15/16;justify-self:end;text-align:right;white-space:nowrap}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 4rem}
+
+footer{background:var(--bang);padding-block:2rem}
+footer p{margin:0;max-width:none}
+
+@media(max-width:52rem){
+  .bang .wrap{grid-template-columns:1fr;gap:2rem;padding-block:2rem}
+  .scroll{height:27rem;justify-self:center;order:-1}
+  .scroll h1{padding-inline:.75rem;padding-block:.6rem 0}
+  .scroll h1 b{font-size:7.4rem}.scroll h1 span{font-size:2.2rem}
+  .scroll p{font-size:1.1rem;line-height:2;padding:.75rem .1rem}
+  .facts{max-width:none;align-self:auto}
+  section{padding-top:3.25rem} h2{font-size:2.1rem}
+  .cols,.books{grid-template-columns:1fr}
+  .books img{width:6.5rem}
+  .classes{grid-template-columns:1fr 1fr}
+  .classes label:nth-child(3){border-left:0}
+  .classes label:nth-child(n+3){border-top:1px solid var(--ink)}
+  .need thead{position:absolute;left:-999rem}
+  .need tr{display:block;padding:.8rem 0;border-bottom:1px solid var(--rule)}
+  .need th{white-space:normal}
+  .need th,.need td{display:block;border:0;padding:.1rem 0}
+  .need td:last-child::before{content:"選讀科："}
+  .items{grid-template-columns:1fr}
+  .tally{padding:.8rem 1rem;gap:.5rem 1rem}
+  .tip{flex-basis:100%;order:3;font-size:1rem}
+  .ruler li{font-size:.85rem}
+  .marks{display:block}.marks div:nth-child(3){justify-self:auto}
+  .marks div{display:flex;gap:1rem;align-items:baseline}.marks div,.marks div:nth-child(3){text-align:left;white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.seal.stamp{animation:none}}
+@media print{nav,.btns,.tally .btn{display:none}.tally{position:static}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="bang">
+  <div class="wrap">
+    <div class="facts">
+      <dl>
+        <div><dt>評鑑日期</dt><dd data-k="date"></dd></div>
+        <div><dt>評鑑地點</dt><dd data-k="venue"></dd></div>
+        <div><dt>報名截止</dt><dd data-k="deadline"></dd></div>
+        <div><dt>對象</dt><dd>全體道親（學界及社會界）</dd></div>
+        <div><dt>主辦單位</dt><dd>崇德經典教育推廣中心</dd></div>
+      </dl>
+      <div class="btns">
+        <a class="btn" href="#plan">選擇報考科目</a>
+        <a class="btn plain" href="#apply">報名辦法</a>
+      </div>
+    </div>
+    <div class="scroll">
+      <h1><b>大狀元</b><span>經典背誦評鑑會</span></h1>
+      <p>提倡心靈改革運動，落實文化紮根教育，<br>充實仁德學養，推廣全民讀經，<br>建立富而好禮之祥和社會。</p>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="頁面導覽"><div class="wrap">
+  <a href="#need">報考要求</a><a href="#plan">會考範圍與試算</a><a href="#books">指定課本</a><a href="#how">評鑑方式</a><a href="#grade">等級與獎項</a><a href="#apply">報名辦法</a><a href="#rules">附則</a>
+</div></nav>
+
+<main id="main">
+<section id="need"><div class="wrap">
+  <h2>報考要求</h2>
+  <p>所有考生必須報考自己班別的必讀科。德字班以上的考生，還須報考至少一段選讀科。</p>
+  <table class="need">
+    <thead><tr><th scope="col">班別</th><th scope="col">必讀科</th><th scope="col">選讀科</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">新民班</th><td>道之宗旨、禮運大同篇</td><td>可自由報考</td></tr>
+      <tr><th scope="row">至善班</th><td>道之宗旨、禮運大同篇、十條大愿</td><td>可自由報考</td></tr>
+      <tr><th scope="row">德字班以上／一般道親</th><td>道之宗旨、禮運大同篇、十條大愿、十五條佛規</td><td>至少一段</td></tr>
+      <tr><th scope="row">講師／點傳師</th><td>十五條佛規、標準崇德人、忠義鼎訓文、白陽行愿十大願行</td><td>至少一段</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:1rem">選讀科不設段數上限，可按能力多報。已列為本人必讀科的項目，不可重複計作選讀段。</p>
+</div></section>
+
+<section id="plan"><div class="wrap">
+  <h2>會考範圍與試算</h2>
+  <p>選好班別，再勾選想報考的選讀科。每個編號算一段，下方會顯示段數和可獲頒的等級。完成後複製編號，填入報名表。</p>
+  <form id="form">
+    <fieldset><legend>您的班別</legend><div class="classes" id="classes"></div></fieldset>
+    <p class="must" id="must"></p>
+    <h3>選讀科</h3>
+    <div id="catalog"></div>
+    <div class="tally">
+      <div class="count">選讀<b id="n">0</b>段</div>
+      <div class="seal" id="seal"></div>
+      <p class="tip" id="tip" role="status"></p>
+      <div class="btns"><button type="button" class="btn" id="copy">複製編號</button><button type="button" class="btn plain" id="clear">清除</button></div>
+    </div>
+  </form>
+  <noscript>此部分需要開啟瀏覽器的 JavaScript 功能。</noscript>
+</div></section>
+
+<section id="books"><div class="wrap">
+  <h2>指定課本</h2>
+  <p>評鑑以下列課本的文字和頁碼為準。背誦前，請先核對書名和版本。點按封面可放大。</p>
+  <ul class="books" id="bookList"></ul>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>評鑑方式</h2>
+  <div class="cols">
+    <div>
+      <p>考生把報考的科目背誦給評鑑前賢聽，不可看稿。</p>
+      <h3>全文背誦</h3>
+      <p>必讀科和選讀科（1）各項篇幅較短，須背誦全文。</p>
+      <h3>口試抽背</h3>
+      <p>選讀科（2）經典、選讀科（3）聖訓由評鑑前賢從報考的段落中抽背，每段背誦約 5 分鐘。</p>
+      <h3>評分</h3>
+      <p>依背誦的正確度和流暢度評分，由評鑑前賢判定通過與否。各區使用統一評分表，記錄每段的正確度、流暢度和提示次數。</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">提示次數</h3>
+      <p>超過以下次數，該段即不通過。</p>
+      <table>
+        <thead><tr><th scope="col">科目</th><th scope="col">每段可提示</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">必讀科</th><td>3 次</td></tr>
+          <tr><th scope="row">選讀科（1）精進功課</th><td>3 次</td></tr>
+          <tr><th scope="row">選讀科（2）經典</th><td>10 次</td></tr>
+          <tr><th scope="row">選讀科（3）聖訓</th><td>5 次</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div></section>
+
+<section id="grade"><div class="wrap">
+  <h2>等級與獎項</h2>
+  <p>必讀科全部通過，是獲頒任何等級的前提。等級按選讀科通過的段數計算，必讀科不計入段數。</p>
+  <ol class="ruler" id="ruler" aria-hidden="true"></ol>
+  <div class="marks">
+    <div><b>大狀元</b>選讀科 1 段或以上</div>
+    <div><b>碩士大狀元</b>選讀科 10 段或以上</div>
+    <div><b>博士大狀元</b>選讀科 15 段或以上</div>
+  </div>
+  <table>
+    <thead><tr><th scope="col">獎項</th><th scope="col">頒發對象</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">獎狀</th><td>所有通過的大狀元、碩士大狀元和博士大狀元。</td></tr>
+      <tr><th scope="row">卓越大狀元</th><td>選讀科通過總段數第一至第三名，分別頒發狀元、榜眼、探花獎。段數相同者並列。</td></tr>
+      <tr><th scope="row">精進菩薩獎</th><td>70 歲或以上的道親（點傳師、講師以外），通過任選一段即可獲頒，不受必讀科要求限制。</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="apply"><div class="wrap">
+  <h2>報名辦法</h2>
+  <div class="cols">
+    <div>
+      <p>以 Google Form 報名為主，請在報名表上按科目編號填寫報考項目。截止日期後恕不接受報名。</p>
+      <p id="formSlot"></p>
+      <h3>以班或以壇報名</h3>
+      <ul><li>研究班班員以班報名，交給各班負責講師。</li><li>點傳師、壇主、道親以壇報名。</li></ul>
+      <h3>不便上網者</h3>
+      <p>可向各班負責講師或各公壇負責人索取報名表格，也可掃描簡章上的 QR 碼自行影印表格。</p>
+    </div>
+    <div>
+      <div>
+        <table><tbody>
+          <tr><th scope="row">報名截止</th><td data-k="deadline"></td></tr>
+          <tr><th scope="row">報名費</th><td data-k="fee"></td></tr>
+          <tr><th scope="row">提前評鑑</th><td data-k="early"></td></tr>
+          <tr><th scope="row">洽詢人</th><td data-k="contact"></td></tr>
+        </tbody></table>
+      </div>
+      <h3>誰可以提前評鑑</h3>
+      <p>報考五段或以上的多段考生，以及當天擔任辦事人員的道親，可在評鑑會前一週內提前評鑑。</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="rules"><div class="wrap">
+  <h2>附則</h2>
+  <ol>
+    <li>考段內容以章程為準，不接受章程以外的考段。</li>
+    <li>經典和聖訓的版本以崇德經典教育推廣中心指定的課本為準；《不休息菩薩慈示訓》以所註頁碼為準。</li>
+    <li>各區可在簡章中補充行政安排，但會考範圍、評鑑方式與等級標準以章程為準。</li>
+    <li>未盡事宜，由主辦單位決定。</li>
+  </ol>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p>主辦：崇德經典教育推廣中心　承辦：各區道務中心或文教研習會</p></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+/* 班別：skip 為已列入必讀科、不可計作選讀段的編號 */
+const CLASSES=[
+ {id:"xm",name:"新民班",must:"道之宗旨、禮運大同篇",min:0,skip:[]},
+ {id:"zs",name:"至善班",must:"道之宗旨、禮運大同篇、十條大愿",min:0,skip:[]},
+ {id:"dz",name:"德字班以上／一般道親",must:"道之宗旨、禮運大同篇、十條大愿、十五條佛規",min:1,skip:[]},
+ {id:"js",name:"講師／點傳師",must:"十五條佛規、標準崇德人、忠義鼎訓文、白陽行愿十大願行",min:1,skip:["3-05","3-08","3-41"]}
+];
+/* 科目：「名稱|段落或頁碼」，依次序自動編號 */
+const CAT=[
+ {k:"1",t:"選讀科（1）研究班精進功課",h:"全文背誦，每項可提示 3 次",g:[["","百孝經,清靜經,心經,彌勒救苦真經,發一崇德精神指標,參辭駕禮節,早晚獻香禮節,初一十五禮節,獻供禮節,辦道禮節,辦道焚表詞,引保師愿詞,求道人愿詞"]]},
+ {k:"2",t:"選讀科（2）經典",h:"口試抽背，每段可提示 10 次",g:[["","大學|全文,中庸|第1–5章,中庸|第6–9章,論語|學而第一,論語|為政第二,論語|八佾第三,論語|第4–6篇,論語|第7–12篇,論語|第13–20篇,孟子|梁惠王上–離婁上,孟子|離婁下–告子上,孟子|告子下–盡心下,道德經|第1–20章,道德經|第21–40章,道德經|第41–60章,道德經|第61–81章,金剛經|第1–8分,金剛經|第9–17分,金剛經|第18–32分,六祖壇經|行由品第一–般若品第二,六祖壇經|疑問品第三–定慧品第四,六祖壇經|坐禪品第五–付囑品第十,桃園明聖經|告文式–原始第二,桃園明聖經|力學第三–經驗第六,關聖帝君伏魔真經|全文,濟公活佛救世真經|全文,月慧菩薩傳道普化真經|全文,孝經|全文"]]},
+ {k:"3",t:"選讀科（3）聖訓",h:"口試抽背，每篇可提示 5 次",g:[
+  ["聖訓","祝禱文,神課,修道保險單,號召令,忠義鼎,萬世金鐘,崇德大躍進,白陽行愿十大願行,壇經精要"],
+  ["一貫真傳之殊勝系列","一貫真傳之殊勝,學道的殊勝,修道之殊勝,三寶心法之殊勝,渡人之殊勝,布施之殊勝,法會之殊勝,法會護持之殊勝,辦事人員天職之殊勝,天職的殊勝,獻香叩頭之殊勝,研經究典的殊勝,愿力之殊勝,持齋之殊勝,安設佛堂之殊勝,辦學之殊勝,開道場的殊勝,印證天命的殊勝,參辦的殊勝"],
+  ["不休息菩薩慈示訓（一）","精神指標|p84,崇德家書|p86–88,忠義精神|p68–69,三界一元化|p116–117,天恩師德 尊師重道|p123–124,囑咐講師|p132–133,囑咐壇主|p142–143,飲水思源 承上啟下|p156"],
+  ["不休息菩薩慈示訓（二）","崇德家訓|p42–43,不辜負|p126–127,我發菩薩愿|p132–133,優質生命篇|p258–259"],
+  ["不休息菩薩慈示訓（三）","標準崇德人|p20,精進各組|p90,傑出修士篇|p95–96,使命|p144–145,無限可能|p330–331,十組運作合十德|p442,忠義傳承|p486–487"],
+  ["不休息菩薩慈示訓（四）","手足|p98,藍圖|p160"]]}
+];
+
+/* 簡章資料 */
+const fallback={fee:"由各區決定（參考：每位考生 RM10）"};
+document.querySelectorAll("[data-k]").forEach(e=>e.textContent=簡章[e.dataset.k]||fallback[e.dataset.k]||"待公佈");
+if(/^https:\/\//.test(簡章.formUrl)){const a=el("a","btn","填寫報名表");a.href=簡章.formUrl;a.target="_blank";a.rel="noopener";$("formSlot").append(a)}
+else $("formSlot").textContent="網上報名表待公佈，請留意各區簡章。";
+
+/* 指定課本 */
+課本.forEach(b=>{
+  const li=el("li"),d=el("div");
+  if(b.photo){const a=el("a"),i=el("img");a.href=i.src=b.photo;a.target="_blank";a.rel="noopener";i.alt=(b.name||b.use)+"封面";i.loading="lazy";i.onerror=()=>a.remove();a.append(i);li.append(a)}
+  d.append(el("h3","",b.name?"《"+b.name+"》":"課本待公佈"),el("p","","適用："+b.use),el("p","","版本："+(b.edition||"待公佈")));
+  if(b.get)d.append(el("p","","索取："+b.get));
+  li.append(d);$("bookList").append(li)});
+if(!課本.some(b=>b.photo))document.querySelector("#books .wrap>p").lastChild.data="評鑑以下列課本的文字和頁碼為準。背誦前，請先核對書名和版本。";
+
+/* 建立選項 */
+CLASSES.forEach((c,i)=>{const l=el("label"),r=el("input");r.type="radio";r.name="cls";r.value=c.id;r.checked=i===0;l.append(r,el("span","",c.name));$("classes").append(l)});
+const boxes=[];
+CAT.forEach((c,ci)=>{
+  let no=0;const d=el("details");d.open=ci===0;
+  const s=el("summary"),total=c.g.reduce((a,g)=>a+g[1].split(",").length,0);
+  s.append(el("strong","",c.t),el("span","",`共 ${total} 段，${c.h}`));d.append(s);
+  c.g.forEach(([title,list])=>{
+    if(title)d.append(el("h4","group",title));
+    const w=el("div","items");
+    list.split(",").forEach(x=>{
+      const [name,part]=x.split("|"),code=c.k+"-"+String(++no).padStart(2,"0");
+      const l=el("label","item"),b=el("input"),t=el("span","",name),m=el("small","",part||"");
+      b.type="checkbox";b.value=code;b.dataset.name=name+(part?" "+part:"");
+      t.append(m);l.append(b,el("i","",code),t);w.append(l);boxes.push({b,m,part:part||""});
+    });d.append(w)});
+  $("catalog").append(d)});
+for(let i=1;i<=15;i++)$("ruler").append(el("li",[1,10,15].includes(i)?"on":"",i));
+
+/* 試算 */
+const KEY="zhuangyuan-plan-2";let last="";
+const cls=()=>CLASSES.find(c=>c.id===$("form").cls.value);
+const picked=()=>boxes.filter(o=>o.b.checked&&!o.b.disabled).map(o=>o.b);
+function update(){
+  const c=cls();
+  boxes.forEach(o=>{const s=c.skip.includes(o.b.value);o.b.disabled=s;if(s)o.b.checked=false;o.m.textContent=s?"已列必讀科，不計段":o.part});
+  $("must").replaceChildren(el("strong","","必讀科（必須報考，每項可提示 3 次）："),c.must);
+  const n=picked().length,g=n>=15?"博士大狀元":n>=10?"碩士大狀元":n>=1?"大狀元":"";
+  $("n").textContent=n;$("copy").disabled=n<c.min;
+  const seal=$("seal");seal.textContent=g;
+  if(g!==last){seal.classList.remove("stamp");void seal.offsetWidth;if(g)seal.classList.add("stamp");last=g}
+  let t=n===0?(c.min?"您的班別還須報考至少一段選讀科。":"可只報考必讀科；要獲頒大狀元，須再選至少 1 段。")
+    :n<10?`必讀科與所選各段全部通過即可獲頒。再選 ${10-n} 段可達碩士大狀元。`
+    :n<15?`必讀科與所選各段全部通過即可獲頒。再選 ${15-n} 段可達博士大狀元。`
+    :"必讀科與所選各段全部通過即可獲頒最高等級。";
+  if(n>=5)t+="您可申請提前評鑑。";
+  $("tip").textContent=t;
+  try{localStorage.setItem(KEY,JSON.stringify({c:c.id,p:picked().map(b=>b.value)}))}catch(e){}
+}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&CLASSES.some(c=>c.id===s.c)){$("form").cls.value=s.c;boxes.forEach(o=>o.b.checked=s.p.includes(o.b.value))}}catch(e){}
+$("form").addEventListener("change",update);
+$("form").addEventListener("submit",e=>e.preventDefault());
+$("clear").onclick=()=>{boxes.forEach(o=>o.b.checked=false);update()};
+$("copy").onclick=async()=>{
+  const c=cls(),p=picked();
+  const text=`班別：${c.name}\n必讀科：${c.must}\n選讀科（${p.length} 段）：`+(p.length?"\n"+p.map(b=>b.value+" "+b.dataset.name).join("\n"):"無");
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch(e){
+    const a=el("textarea");a.value=text;a.style.position="fixed";document.body.append(a);a.select();
+    try{ok=document.execCommand("copy")}catch(e){}a.remove()}
+  $("tip").textContent=ok?"已複製，可貼到報名表或傳給負責講師。":"此瀏覽器不能複製，請抄下已勾選的編號。";
+};
+update();
+</script>
+</body>
+</html>
